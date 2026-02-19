@@ -1,0 +1,52 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{layout}">
+    <head>
+        <title>[[#{historiqueEmploi.list.headline}]]</title>
+    </head>
+    <body>
+        <div layout:fragment="content">
+            <div class="flex flex-wrap mb-6">
+                <h1 class="grow text-3xl md:text-4xl font-medium mb-2">[[#{historiqueEmploi.list.headline}]]</h1>
+                <div>
+                    <a th:href="@{/historiqueEmplois/add}" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2">[[#{historiqueEmploi.list.createNew}]]</a>
+                </div>
+            </div>
+            <div th:if="${historiqueEmplois.empty}">[[#{historiqueEmploi.list.empty}]]</div>
+            <div th:if="${!historiqueEmplois.empty}" class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="text-left p-2">[[#{historiqueEmploi.id.label}]]</th>
+                            <th scope="col" class="text-left p-2">[[#{historiqueEmploi.dateDeb.label}]]</th>
+                            <th scope="col" class="text-left p-2">[[#{historiqueEmploi.dateFin.label}]]</th>
+                            <th scope="col" class="text-left p-2">[[#{historiqueEmploi.employesId.label}]]</th>
+                            <th scope="col" class="text-left p-2">[[#{historiqueEmploi.dapartementId.label}]]</th>
+                            <th scope="col" class="text-left p-2">[[#{historiqueEmploi.emploiId.label}]]</th>
+                            <th><!-- --></th>
+                        </tr>
+                    </thead>
+                    <tbody class="border-t-2 border-black">
+                        <tr th:each="historiqueEmploi : ${historiqueEmplois}" class="odd:bg-gray-100">
+                            <td class="p-2">[[${historiqueEmploi.id}]]</td>
+                            <td class="p-2">[[${historiqueEmploi.dateDeb}]]</td>
+                            <td class="p-2">[[${historiqueEmploi.dateFin}]]</td>
+                            <td class="p-2">[[${historiqueEmploi.employesId}]]</td>
+                            <td class="p-2">[[${historiqueEmploi.dapartementId}]]</td>
+                            <td class="p-2">[[${historiqueEmploi.emploiId}]]</td>
+                            <td class="p-2">
+                                <div class="float-right whitespace-nowrap">
+                                    <a th:href="@{/historiqueEmplois/edit/{id}(id=${historiqueEmploi.id})}" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm">[[#{historiqueEmploi.list.edit}]]</a>
+                                    <form th:action="@{/historiqueEmplois/delete/{id}(id=${historiqueEmploi.id})}"
+                                            th:hx-confirm="#{delete.confirm}" method="post" class="inline">
+                                        <button type="submit" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm cursor-pointer">[[#{historiqueEmploi.list.delete}]]</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </body>
+</html>
